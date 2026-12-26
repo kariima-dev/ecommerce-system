@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block content %}
+<h1>My orders</h1>
+{% for o in orders %}
+<div class="item">
+<h3>Order #{{ o.pk }}, {{ o.created|date:"d M Y H:i" }}</h3>
+<ul>{% for i in o.items.all %}<li>{{ i.quantity }} x {{ i.product.name }} (${{ i.price }})</li>{% endfor %}</ul>
+<p class="price">${{ o.total }}</p>
+</div><p></p>
+{% empty %}<p>No orders yet.</p>{% endfor %}
+{% endblock %}

@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% block content %}
+<h1>Dashboard</h1>
+<p>Welcome, {{ user.username }}</p>
+<div class="grid">
+<a class="item" href="{% url 'products' %}"><h3>Products</h3><p>Browse and search products</p></a>
+<a class="item" href="{% url 'cart' %}"><h3>Shopping Cart</h3><p>View and update your cart</p></a>
+<a class="item" href="{% url 'checkout' %}"><h3>Checkout</h3><p>Place your order</p></a>
+<a class="item" href="{% url 'orders' %}"><h3>My Orders</h3><p>View your order history</p></a>
+</div>
+<h2>Categories</h2>
+<div class="grid">
+{% for c in categories %}<a class="item" href="{% url 'products' %}?category={{ c|urlencode }}"><h3>{{ c }}</h3></a>{% endfor %}
+</div>
+{% endblock %}

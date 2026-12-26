@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mini Online Shop</title>
+<style>
+body{margin:0;display:flex;min-height:100vh;font-family:Arial,sans-serif;background:#eef2f7;color:#1c2b3a}
+aside{width:220px;flex-shrink:0;background:#1f2d3d;padding:20px 12px}
+aside h2{color:#fff;text-align:center;font-size:1.3rem}
+aside a,aside button{display:block;width:100%;box-sizing:border-box;padding:12px;border:0;border-radius:8px;background:none;color:#cfd8e3;text-align:left;text-decoration:none;font:inherit;cursor:pointer}
+aside a:hover,aside button:hover,aside a.on{background:#1e73d8;color:#fff}
+main{flex:1;min-width:0;padding:24px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}
+.item{background:#fff;border-radius:10px;padding:18px;box-shadow:0 1px 4px #0002}
+.item a{color:inherit}
+a.item{text-decoration:none}
+.price{font-size:1.2rem;font-weight:700}
+input,select{padding:9px;border:1px solid #b8c4d2;border-radius:6px;font:inherit;max-width:100%}
+main button,.button{background:#1e73d8;color:#fff;border:0;border-radius:6px;padding:10px 18px;font:inherit;cursor:pointer;text-decoration:none}
+.item a.button{color:#fff}
+table{width:100%;border-collapse:collapse;background:#fff}
+td,th{padding:10px;border-bottom:1px solid #dde3ea;text-align:left}
+.msg{background:#fff3d1;padding:10px 14px;border-radius:6px}
+@media(max-width:600px){body{display:block}aside{width:auto}}
+</style>
+</head>
+<body>
+<aside>
+<h2>Mini Shop</h2>
+{% with page=request.resolver_match.url_name %}
+{% if user.is_authenticated %}
+<a href="{% url 'home' %}" {% if page == "home" %}class="on"{% endif %}>Dashboard</a>
+<a href="{% url 'products' %}" {% if page == "products" %}class="on"{% endif %}>Products</a>
+<a href="{% url 'cart' %}" {% if page == "cart" %}class="on"{% endif %}>Shopping Cart</a>
+<a href="{% url 'checkout' %}" {% if page == "checkout" %}class="on"{% endif %}>Checkout</a>
+<a href="{% url 'orders' %}" {% if page == "orders" %}class="on"{% endif %}>My Orders</a>
+{% if user.is_staff %}<a href="/admin/">Admin</a>{% endif %}
+<form method="post" action="{% url 'logout' %}">{% csrf_token %}<button>Log out</button></form>
+{% else %}
+<a href="{% url 'login' %}" {% if page == "login" %}class="on"{% endif %}>Log in</a>
+<a href="{% url 'register' %}" {% if page == "register" %}class="on"{% endif %}>Register</a>
+{% endif %}
+{% endwith %}
+</aside>
+<main>
+{% for m in messages %}<p class="msg">{{ m }}</p>{% endfor %}
+{% block content %}{% endblock %}
+</main>
+</body>
+</html>
