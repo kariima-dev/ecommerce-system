@@ -1,0 +1,5 @@
+<div class="col-6 col-lg-3"><div class="card">
+{% if p.image %}<img class="pic" src="{{ p.image.url }}" alt="{{ p.name }}">{% else %}<div class="pic ph">{{ p.name|first }}</div>{% endif %}
+<div class="card-body"><small>{{ p.category }} &middot; {{ p.get_gender_display }}</small>
+<h3 class="h6 mt-1">{{ p.name }}</h3><p class="fw-bold">${{ p.price }}</p>
+<a class="btn btn-hub btn-sm" href="{% url 'detail' p.pk %}">View product</a></div></div></div>

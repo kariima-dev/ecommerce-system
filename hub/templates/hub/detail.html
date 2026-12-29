@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block content %}
+<div class="row g-4"><div class="col-md-5">
+{% if p.image %}<img class="pic rounded" src="{{ p.image.url }}" alt="{{ p.name }}">{% else %}<div class="pic ph rounded">{{ p.name|first }}</div>{% endif %}</div>
+<div class="col-md-7"><h1>{{ p.name }}</h1><p>{{ p.description }}</p><p class="h3">${{ p.price }}</p>
+{% if p.stock %}<p>{{ p.stock }} in stock</p>
+<form method="post" action="{% url 'cart_update' p.pk %}" class="d-flex gap-2">{% csrf_token %}
+<input class="form-control w-25" type="number" name="quantity" value="1" min="1" max="{{ p.stock }}">
+<button class="btn btn-hub">Add to Cart</button></form>{% else %}<p>Out of stock</p>{% endif %}</div></div>
+{% endblock %}

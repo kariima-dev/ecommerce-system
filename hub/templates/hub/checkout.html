@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block content %}
+<h1 class="h3">Checkout</h1>
+<ul>{% for l in lines %}<li>{{ l.qty }} x {{ l.p.name }}: ${{ l.subtotal }}</li>{% endfor %}</ul><p class="h4">Total: ${{ total }}</p>
+<form method="post">{% csrf_token %}{{ form.as_p }}<button class="btn btn-hub">Place Order</button></form>
+{% endblock %}

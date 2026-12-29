@@ -1,9 +1,0 @@
-{% extends "base.html" %}{% block content %}
-<h1>Checkout</h1>
-<p class="price">Total: ${{ total }} (pay on delivery)</p>
-<form method="post">{% csrf_token %}
-<p><input name="address" placeholder="Delivery address" maxlength="200" required></p>
-<p><input name="phone" placeholder="Phone number" maxlength="30" required></p>
-<button>Place order</button>
-</form>
-{% endblock %}

@@ -1,0 +1,16 @@
+{% extends "base.html" %}{% block content %}
+<section class="hero row g-4 align-items-center m-0">
+<div class="col-md-6"><h1 class="display-5">Everything you need, every day</h1>
+<p class="lead">EVERYDAY HUB is an online store for men and women. Shop quality products from home and pay when they arrive.</p>
+<a class="btn btn-light btn-lg" href="{% url 'shop' %}">Start shopping</a></div>
+<div class="col-md-6"><img class="img-fluid rounded-4" src="/media/hero.jpg" alt="Shopping at EVERYDAY HUB" onerror="this.remove()"></div>
+</section>
+<section class="my-5 text-center"><h2>Who we are</h2>
+<p class="mx-auto" style="max-width:700px">We bring fashion and accessories, technology and gadgets, beauty and personal care, home and lifestyle, and study and office products together in one trusted place, at clear prices in US dollars.</p></section>
+<h2 class="text-center">How it works</h2>
+<div class="row g-3 text-center">
+<div class="col-md-4"><div class="card p-4"><h3 class="h5">1. Create an account</h3><p class="mb-0">Register once with a username and password.</p></div></div>
+<div class="col-md-4"><div class="card p-4"><h3 class="h5">2. Choose products</h3><p class="mb-0">Search, filter and add items to your cart.</p></div></div>
+<div class="col-md-4"><div class="card p-4"><h3 class="h5">3. Order and receive</h3><p class="mb-0">Enter your address and pay on delivery.</p></div></div>
+</div>
+{% endblock %}

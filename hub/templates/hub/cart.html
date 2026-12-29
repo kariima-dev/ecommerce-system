@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block content %}
+<h1 class="h3">Shopping cart</h1>
+{% for l in lines %}<div class="card mb-2 p-3"><b>{{ l.p.name }}</b><span>${{ l.p.price }} each &middot; subtotal ${{ l.subtotal }}</span>
+<div class="d-flex gap-2 mt-2">
+<form method="post" action="{% url 'cart_update' l.p.pk %}" class="d-flex gap-2">{% csrf_token %}<input class="form-control" style="width:90px" type="number" name="quantity" value="{{ l.qty }}" min="1" max="{{ l.p.stock }}"><button class="btn btn-hub">Update</button></form>
+<form method="post" action="{% url 'cart_update' l.p.pk %}">{% csrf_token %}<input type="hidden" name="quantity" value="0"><button class="btn btn-outline-danger">Remove</button></form></div></div>
+{% empty %}<p>Your cart is empty. <a href="{% url 'shop' %}">Browse products</a></p>{% endfor %}
+{% if lines %}<p class="h4">Total: ${{ total }}</p><a class="btn btn-hub" href="{% url 'checkout' %}">Checkout</a>{% endif %}
+{% endblock %}
