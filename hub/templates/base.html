@@ -16,25 +16,27 @@ h1,h2,.navbar-brand{font-family:Georgia,serif}
 .pic{width:100%;aspect-ratio:1;object-fit:cover}
 .ph{display:flex;align-items:center;justify-content:center;background:#E8D8C8;font:64px Georgia}
 .btn-hub{background:#795C48;color:#fff}.btn-hub:hover{background:#49352B;color:#fff}
+.top,.strip{background:#3b1f0e;color:#fff}
+.logo{font:bold 24px Georgia;color:#3b1f0e!important}
+.menu a{color:#3b1f0e;text-decoration:none;font-weight:600;padding:8px 10px;border-radius:8px}
+.menu nav a:hover{background:#3b1f0e;color:#fff}
+.badge{background:#3b1f0e}
+.tile img{width:100%;border-radius:12px;transition:.2s}.tile img:hover{transform:translateY(-4px)}
+.cats{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:14px}
 </style>
 </head>
 <body>
-<nav class="navbar navbar-expand-md"><div class="container">
-<a class="navbar-brand fw-bold" href="{% url 'home' %}">&#9670; EVERYDAY HUB</a>
-<button class="navbar-toggler border" data-bs-toggle="collapse" data-bs-target="#menu">Menu</button>
-<div class="collapse navbar-collapse" id="menu"><ul class="navbar-nav ms-auto">
-<li><a class="nav-link" href="{% url 'home' %}">Home</a></li>
-{% if user.is_authenticated %}
-<li><a class="nav-link" href="{% url 'shop' %}">Shop</a></li>
-<li><a class="nav-link" href="{% url 'cart' %}">Cart</a></li>
-<li><a class="nav-link" href="{% url 'orders' %}">My Orders</a></li>
-{% if user.is_staff %}<li><a class="nav-link" href="/admin/">Admin</a></li>{% endif %}
-<li><form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="nav-link btn">Log out</button></form></li>
-{% else %}
-<li><a class="nav-link" href="{% url 'login' %}">Log in</a></li>
-<li><a class="nav-link" href="{% url 'register' %}">Register</a></li>
-{% endif %}
-</ul></div></div></nav>
+<header>
+<div class="top text-center small py-2">Pay on delivery &nbsp;|&nbsp; Secure shopping &nbsp;|&nbsp; Prices in USD</div>
+<div class="container py-2 d-flex flex-wrap align-items-center gap-3 menu">
+<a class="logo" href="{% url 'home' %}">&#128717; EVERYDAY HUB</a>
+<nav class="d-flex flex-wrap mx-auto"><a href="{% url 'home' %}">Home</a><a href="{% url 'shop' %}">Shop</a><a href="{% url 'home' %}#categories">Categories</a><a href="{% url 'home' %}#about">About</a>{% if user.is_staff %}<a href="/admin/">Admin</a>{% endif %}</nav>
+<form action="{% url 'shop' %}"><input class="form-control rounded-pill" name="q" placeholder="Search products..."></form>
+{% if user.is_authenticated %}<a href="{% url 'orders' %}">My Orders</a>
+<form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="btn p-0 fw-semibold">Log out</button></form>
+{% else %}<a href="{% url 'login' %}">Login</a><a href="{% url 'register' %}">Register</a>{% endif %}
+<a href="{% url 'cart' %}">&#128722; <span class="badge rounded-pill">{{ request.session.hubcart|length }}</span></a>
+</div></header>
 <main class="container py-4">
 {% for m in messages %}<div class="alert alert-warning">{{ m }}</div>{% endfor %}
 {% block content %}{% endblock %}

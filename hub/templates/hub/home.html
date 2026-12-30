@@ -1,16 +1,12 @@
 {% extends "base.html" %}{% block content %}
-<section class="hero row g-4 align-items-center m-0">
-<div class="col-md-6"><h1 class="display-5">Everything you need, every day</h1>
-<p class="lead">EVERYDAY HUB is an online store for men and women. Shop quality products from home and pay when they arrive.</p>
-<a class="btn btn-light btn-lg" href="{% url 'shop' %}">Start shopping</a></div>
-<div class="col-md-6"><img class="img-fluid rounded-4" src="/media/hero.jpg" alt="Shopping at EVERYDAY HUB" onerror="this.remove()"></div>
-</section>
-<section class="my-5 text-center"><h2>Who we are</h2>
-<p class="mx-auto" style="max-width:700px">We bring fashion and accessories, technology and gadgets, beauty and personal care, home and lifestyle, and study and office products together in one trusted place, at clear prices in US dollars.</p></section>
-<h2 class="text-center">How it works</h2>
-<div class="row g-3 text-center">
-<div class="col-md-4"><div class="card p-4"><h3 class="h5">1. Create an account</h3><p class="mb-0">Register once with a username and password.</p></div></div>
-<div class="col-md-4"><div class="card p-4"><h3 class="h5">2. Choose products</h3><p class="mb-0">Search, filter and add items to your cart.</p></div></div>
-<div class="col-md-4"><div class="card p-4"><h3 class="h5">3. Order and receive</h3><p class="mb-0">Enter your address and pay on delivery.</p></div></div>
+<a href="{% url 'shop' %}"><img class="img-fluid w-100 rounded-3" src="/media/hero.jpg" alt="Shop Smarter. Live Better. Shop now"></a>
+<div class="strip d-flex flex-wrap justify-content-around text-center p-3 rounded-3 mt-2"><span>&#128142; Premium Quality</span><span>&#128666; Pay on Delivery</span><span>&#128737; Secure Shopping</span><span>&#128230; Track Orders</span><span>&#127873; Perfect Gift</span></div>
+<h2 id="categories" class="text-center my-4">Shop by Categories</h2>
+<div class="cats">
+<a class="tile" href="{% url 'shop' %}?gender=men"><img src="/media/tiles/men.jpg" alt="Men's Fashion"></a>
+<a class="tile" href="{% url 'shop' %}?gender=women"><img src="/media/tiles/women.jpg" alt="Women's Fashion"></a>
+{% for c in categories %}<a class="tile" href="{% url 'shop' %}?category={{ c.pk }}"><img src="/media/tiles/{{ c.name|slugify }}.jpg" alt="{{ c }}"></a>{% endfor %}
 </div>
+<section id="about" class="promo mt-4 text-center"><h2>About EVERYDAY HUB</h2>
+<p class="mb-0">EVERYDAY HUB is an online store for men and women: fashion, technology, beauty, home and study essentials. Create an account, add products to your cart and pay when they arrive.</p></section>
 {% endblock %}
